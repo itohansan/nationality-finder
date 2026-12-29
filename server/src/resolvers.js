@@ -1,4 +1,5 @@
 import fetch from "node-fetch";
+import { findMatches } from "./matchName.js";
 
 const resolvers = {
   Query: {
@@ -100,12 +101,14 @@ const resolvers = {
           const data = await response.json();
           //   console.log("API Ninjas response:", data);
 
-          if (data?.length > 0) {
-            let celeb = data[0];
+          const matches = findMatches(data ?? [], searchName);
+
+          if (matches.length > 0) {
+            let celeb = matches[0];
 
             // Prefer musicians if query suggests music
             if (name.match(/sing|music|rap|dj|artist/i)) {
-              const musician = data.find((c) =>
+              const musician = matches.find((c) =>
                 c.occupation?.some((o) =>
                   /singer|musician|rapper|dj|artist/i.test(o)
                 )
@@ -146,9 +149,6 @@ const resolvers = {
                 const page = Object.values(wikiData.query.pages)[0];
                 if (page?.original?.source) {
                   photoUrl = page.original.source;
-                  console.log("PHOTO FOUND:", photoUrl);
-                } else {
-                  console.log("No photo on Wikipedia page");
                 }
               } catch (e) {
                 console.log("Wikipedia photo fetch failed");
