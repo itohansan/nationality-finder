@@ -13,7 +13,7 @@
     "framer-motion": "^12.23.25",
     "graphql": "^16.12.0",
     "lucide-react": "^0.556.0",
-    "next": "16.0.7",
+    "next": "^16.5.3",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "rxjs": "^7.8.2"
@@ -21,7 +21,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
-    "eslint-config-next": "16.0.7",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4"
   }
 }

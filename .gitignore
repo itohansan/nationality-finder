@@ -1,1 +1,4 @@
 note
+node_modules/
+.env
+.env.*
